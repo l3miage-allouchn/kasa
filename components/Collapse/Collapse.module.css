@@ -1,0 +1,60 @@
+.collapse {
+  margin-top: var(--space-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* La flèche pointe vers le haut quand le bloc est ouvert. */
+.button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Fermé : la ligne de la grille a une hauteur de 0. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+/* Ouvert : la ligne prend la hauteur du contenu. */
+.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+/* Coupe ce qui dépasse pendant l'ouverture et la fermeture. */
+.content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Animation seulement si la personne n'a pas demandé à les réduire. */
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition:
+      grid-template-rows 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .button svg {
+    transition: transform 0.25s ease;
+  }
+}

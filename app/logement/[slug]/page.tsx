@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Collapse from "@/components/Collapse/Collapse";
 import HostCard from "@/components/HostCard/HostCard";
 import { ArrowLeftIcon, LocationIcon } from "@/components/Icons/Icons";
 import { getPropertyBySlug } from "@/lib/api";
@@ -69,16 +70,20 @@ export default async function PropertyPage({
           <p className={styles.price}>
             <strong>{property.price_per_night}€</strong> par nuit
           </p>
-          <p className={styles.description}>{property.description}</p>
 
-          <h2 className={styles.subtitle}>Équipements</h2>
-          <ul className={styles.tags}>
-            {property.equipments.map((equipment) => (
-              <li key={equipment} className={styles.tag}>
-                {equipment}
-              </li>
-            ))}
-          </ul>
+          <Collapse title="Description">
+            <p className={styles.description}>{property.description}</p>
+          </Collapse>
+
+          <Collapse title="Équipements">
+            <ul className={styles.tags}>
+              {property.equipments.map((equipment) => (
+                <li key={equipment} className={styles.tag}>
+                  {equipment}
+                </li>
+              ))}
+            </ul>
+          </Collapse>
 
           <h2 className={styles.subtitle}>Catégorie</h2>
           <ul className={styles.tags}>

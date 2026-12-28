@@ -95,3 +95,12 @@ export function StarIcon() {
     </Icon>
   );
 }
+
+/** Petite flèche vers le bas : bloc dépliable. */
+export function ChevronIcon() {
+  return (
+    <Icon>
+      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+    </Icon>
+  );
+}
