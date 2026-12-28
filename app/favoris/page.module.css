@@ -1,0 +1,20 @@
+.intro {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--space-sm);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* Ordinateur : plus d'espace autour du titre, comme sur la maquette. */
+@media (min-width: 64rem) {
+  .intro {
+    margin: 2rem 0 4.5rem;
+  }
+}

@@ -8,6 +8,7 @@ const STORAGE_KEY = "kasa-favorites";
 
 type FavoritesContextValue = {
   favorites: string[];
+  isLoaded: boolean;
   toggleFavorite: (id: string) => void;
 };
 
@@ -26,6 +27,8 @@ function readFavorites(): string[] {
 /** Partage la liste des favoris avec tous les composants placés à l'intérieur. */
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favorites, setFavorites] = useState<string[]>([]);
+  // Passe à true quand les favoris enregistrés ont été lus.
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // Le localStorage n'existe pas sur le serveur : on le lit une fois la page
   // affichée dans le navigateur, sinon les deux affichages seraient différents.
@@ -33,6 +36,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     // Ce deuxième affichage est voulu, et il n'a lieu qu'une fois.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setFavorites(readFavorites());
+    setIsLoaded(true);
   }, []);
 
   /** Ajoute le logement aux favoris, ou le retire s'il y est déjà. */
@@ -51,7 +55,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <FavoritesContext value={{ favorites, toggleFavorite }}>
+    <FavoritesContext value={{ favorites, isLoaded, toggleFavorite }}>
       {children}
     </FavoritesContext>
   );

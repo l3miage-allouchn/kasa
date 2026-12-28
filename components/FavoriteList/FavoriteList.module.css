@@ -1,0 +1,9 @@
+/* Même grille que la liste des logements de l'accueil. */
+.grid {
+  composes: grid from "../PropertyList/PropertyList.module.css";
+}
+
+.empty {
+  margin: 0;
+  text-align: center;
+}
