@@ -1,0 +1,51 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46.375rem; /* 742 px sur la maquette */
+  margin: 3.375rem auto;
+  padding: 2rem var(--space-sm);
+  border: 1px solid var(--gris-light);
+  border-radius: var(--radius);
+  background-color: var(--blanc);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-menu);
+  line-height: 1.4;
+}
+
+.text {
+  max-width: 24.375rem; /* 390 px sur la maquette */
+  margin: 0 0 var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.link {
+  margin-top: 0.75rem;
+  color: var(--main-red);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link strong {
+  font-weight: 600;
+}
+
+/* À partir de la tablette */
+@media (min-width: 48rem) {
+  .card {
+    margin: 5.875rem auto;
+    padding: 5rem;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+}
