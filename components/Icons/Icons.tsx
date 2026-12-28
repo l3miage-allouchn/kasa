@@ -46,3 +46,21 @@ export function UserIcon() {
     </Icon>
   );
 }
+
+/** Trois traits : ouvrir le menu mobile. */
+export function MenuIcon() {
+  return (
+    <Icon>
+      <path d="M3.4 2.8h7.8M.8 6h10.4M5.6 9.2h5.6" />
+    </Icon>
+  );
+}
+
+/** Croix : fermer le menu mobile. */
+export function CloseIcon() {
+  return (
+    <Icon>
+      <path d="m2 2 8 8M10 2l-8 8" />
+    </Icon>
+  );
+}

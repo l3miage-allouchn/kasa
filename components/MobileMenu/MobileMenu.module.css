@@ -1,0 +1,80 @@
+/* Ce conteneur ne prend pas de place : sinon il ajoute une ligne à la grille du header. */
+.menu {
+  display: contents;
+}
+
+/* Zone de clic de 44 px, plus grande que le dessin. */
+.openButton,
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.openButton {
+  color: var(--gris-dark);
+}
+
+.closeButton {
+  color: var(--noir);
+}
+
+.openButton svg,
+.closeButton svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Le panneau couvre tout l'écran : on annule les limites par défaut de <dialog>. */
+.panel {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--space-sm);
+  border: 0;
+  color: var(--noir);
+  background-color: var(--blanc);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.3125rem; /* même hauteur que le header mobile */
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li + li {
+  border-top: 1px solid var(--gris-light);
+}
+
+.link {
+  display: block;
+  padding: var(--space-md) 0;
+  font-size: var(--text-menu);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--main-red);
+}
+
+/* À partir de la tablette, les liens du header suffisent. */
+@media (min-width: 48rem) {
+  .openButton {
+    display: none;
+  }
+}

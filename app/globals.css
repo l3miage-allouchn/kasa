@@ -13,6 +13,7 @@
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
+  --text-menu: 1.5rem;
   --text-xl: 2rem;
 
   /* Espacements */
@@ -62,6 +63,11 @@ h1 {
 
 a {
   color: inherit;
+}
+
+/* La page ne défile pas derrière le menu mobile ouvert. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* Contour visible quand on navigue au clavier. */

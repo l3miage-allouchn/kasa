@@ -5,16 +5,16 @@
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   min-height: 5.3125rem; /* 85 px sur la maquette */
   padding: 0 var(--space-sm);
 }
 
+/* Sur mobile, ces liens sont remplacés par le menu mobile. */
 .links,
 .icons {
-  display: flex;
+  display: none;
   align-items: center;
   margin: 0;
   padding: 0;
@@ -77,6 +77,11 @@
 
   .logo .logoDesktop {
     display: block;
+  }
+
+  .links,
+  .icons {
+    display: flex;
   }
 
   .links {

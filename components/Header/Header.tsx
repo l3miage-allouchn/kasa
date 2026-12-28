@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeartIcon, MessageIcon, UserIcon } from "@/components/Icons/Icons";
+import MobileMenu from "@/components/MobileMenu/MobileMenu";
 import styles from "./Header.module.css";
 
 /** Haut de page : navigation principale et logo. */
@@ -66,6 +67,8 @@ export default function Header() {
             </Link>
           </li>
         </ul>
+
+        <MobileMenu />
       </nav>
     </header>
   );
