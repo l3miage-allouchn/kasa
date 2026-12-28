@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Footer from "@/components/Footer/Footer";
+import Header from "@/components/Header/Header";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Kasa",
   description: "Location de logements entre particuliers, partout en France.",
 };
 
-/** Structure commune à toutes les pages du site. */
+/** Structure commune à toutes les pages : header, contenu, footer. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr">
-      <body>{children}</body>
+    <html lang="fr" className={inter.className}>
+      <body>
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
+        <Header />
+        <main id="contenu" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

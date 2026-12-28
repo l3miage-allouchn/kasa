@@ -5,8 +5,8 @@ export default async function HomePage() {
   const properties = await getProperties();
 
   return (
-    <main>
-      <h1>Kasa</h1>
+    <>
+      <h1>Chez vous, partout et ailleurs</h1>
       <ul>
         {properties.map((property) => (
           <li key={property.id}>
@@ -14,6 +14,6 @@ export default async function HomePage() {
           </li>
         ))}
       </ul>
-    </main>
+    </>
   );
 }

@@ -1,0 +1,86 @@
+/* Mobile d'abord : le header prend toute la largeur. */
+.header {
+  background-color: var(--blanc);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.3125rem; /* 85 px sur la maquette */
+  padding: 0 var(--space-sm);
+}
+
+.links,
+.icons {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links {
+  gap: var(--space-sm);
+}
+
+.link {
+  display: inline-block;
+  padding: var(--space-xs) 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.logo img {
+  display: block;
+}
+
+.logo .logoDesktop {
+  display: none;
+}
+
+/* Zone de clic de 44 px, plus grande que le dessin. */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--main-red);
+}
+
+/* À partir de la tablette : carte blanche centrée. */
+@media (min-width: 48rem) {
+  .header {
+    width: calc(100% - 2 * var(--space-sm));
+    max-width: 48.875rem; /* 782 px sur la maquette */
+    margin: var(--space-lg) auto 0;
+    border-radius: var(--radius);
+  }
+
+  /* Deux côtés de même largeur : le logo reste exactement au centre. */
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-lg);
+    min-height: 3.5rem; /* 56 px sur la maquette */
+  }
+
+  .logo .logoMobile {
+    display: none;
+  }
+
+  .logo .logoDesktop {
+    display: block;
+  }
+
+  .links {
+    justify-content: flex-end;
+    gap: var(--space-md);
+  }
+}

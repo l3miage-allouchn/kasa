@@ -1,0 +1,48 @@
+import type { ReactNode } from "react";
+
+/** Cadre commun aux icônes. Elles sont décoratives, donc cachées aux lecteurs d'écran. */
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** Cœur : favoris. Contour repris de la maquette Figma. */
+export function HeartIcon() {
+  return (
+    <Icon>
+      <path d="M6 10.66C5.97 10.66 5.94 10.65 5.91 10.63C5.71 10.53 1 8.05 1 4.28C1 2.66 2.32 1.34 3.94 1.34C4.71 1.34 5.45 1.65 6 2.19C6.55 1.65 7.29 1.34 8.06 1.34C9.68 1.34 11 2.66 11 4.28C11 8.06 6.29 10.53 6.09 10.63C6.06 10.65 6.03 10.66 6 10.66Z" />
+    </Icon>
+  );
+}
+
+/** Bulle : messagerie. Contour repris de la maquette Figma. */
+export function MessageIcon() {
+  return (
+    <Icon>
+      <path d="M3.02 10.13C2.95 10.13 2.88 10.11 2.82 10.08C2.64 10 2.53 9.83 2.53 9.64L2.53 8.68H1.75C1.34 8.68 1 8.35 1 7.93V2.62C1 2.21 1.34 1.87 1.75 1.87H10.24C10.66 1.87 11 2.21 11 2.62V7.93C11 8.35 10.66 8.68 10.24 8.68H4.8L3.35 10C3.25 10.08 3.14 10.13 3.02 10.13Z" />
+    </Icon>
+  );
+}
+
+/** Silhouette : connexion. Absente de la maquette, donc dessinée pour le projet. */
+export function UserIcon() {
+  return (
+    <Icon>
+      <circle cx="6" cy="4" r="2" />
+      <path d="M2 10.5a4 4 0 0 1 8 0" />
+    </Icon>
+  );
+}

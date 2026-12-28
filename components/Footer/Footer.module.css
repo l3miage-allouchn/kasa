@@ -1,0 +1,14 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.3125rem; /* 69 px sur la maquette */
+  padding: var(--space-xs) var(--space-lg);
+  background-color: var(--blanc);
+}
+
+.copyright {
+  margin: 0;
+  color: var(--gris-dark);
+  font-size: var(--text-sm);
+}

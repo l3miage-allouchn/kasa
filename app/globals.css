@@ -1,3 +1,31 @@
+/* Valeurs du design, réutilisées dans tout le site. */
+:root {
+  /* Couleurs de la maquette */
+  --noir: #0d0d0d;
+  --main-red: #99331a;
+  --dark-orange: #842c16;
+  --light-orange: #fffbf9;
+  --gris-dark: #565656;
+  --gris-light: #f5f5f5;
+  --blanc: #ffffff;
+
+  /* Tailles de texte (provisoires) */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2rem;
+
+  /* Espacements */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+
+  /* Dimensions */
+  --radius: 0.625rem;
+  --content-width: 70rem;
+}
+
 /* La bordure et les marges internes sont comprises dans la taille des éléments. */
 *,
 *::before,
@@ -5,7 +33,55 @@
   box-sizing: border-box;
 }
 
+/* La page occupe au moins tout l'écran, pour garder le footer en bas. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--noir);
+  background-color: var(--light-orange);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-sm);
+}
+
+h1 {
+  margin: 0 0 var(--space-md);
+  color: var(--main-red);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+/* Contour visible quand on navigue au clavier. */
+:focus-visible {
+  outline: 2px solid var(--main-red);
+  outline-offset: 2px;
+}
+
+/* Lien caché, affiché seulement quand il reçoit le focus au clavier. */
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 10;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--blanc);
+  background-color: var(--main-red);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
