@@ -1,0 +1,101 @@
+.intro {
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 var(--space-xs);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: 28.625rem; /* 458 px sur la maquette */
+  margin: var(--space-lg) 0;
+  border-radius: 1.25rem;
+  object-fit: cover;
+}
+
+/* Mobile d'abord : une colonne, puis deux, puis trois. */
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg) var(--space-xs);
+  border-radius: var(--radius);
+  background-color: var(--blanc);
+  text-align: center;
+}
+
+.howTitle {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-menu);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.howText {
+  max-width: 42rem;
+  margin: 0 auto var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 52.625rem; /* 842 px sur la maquette */
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.step {
+  min-height: 12.4375rem; /* 199 px sur la maquette */
+  padding: 2.75rem 1.375rem var(--space-md);
+  border-radius: var(--radius);
+  color: var(--blanc);
+  background-color: var(--dark-orange);
+}
+
+.stepTitle {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.stepText {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+/* Tablette */
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+}
+
+/* Ordinateur */
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

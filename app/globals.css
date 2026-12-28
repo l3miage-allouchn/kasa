@@ -10,8 +10,10 @@
   --blanc: #ffffff;
 
   /* Tailles de texte (provisoires) */
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
+  --text-card: 1.125rem;
   --text-lg: 1.25rem;
   --text-menu: 1.5rem;
   --text-xl: 2rem;
@@ -24,7 +26,7 @@
 
   /* Dimensions */
   --radius: 0.625rem;
-  --content-width: 70rem;
+  --content-width: 71.6875rem; /* 1115 px de contenu + les marges */
 }
 
 /* La bordure et les marges internes sont comprises dans la taille des éléments. */
