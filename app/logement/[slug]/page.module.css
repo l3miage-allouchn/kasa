@@ -28,38 +28,6 @@
   gap: 0.625rem;
 }
 
-.gallery {
-  display: grid;
-  gap: 0.625rem;
-}
-
-.mainPicture,
-.thumbnail {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background-color: var(--gris-light);
-}
-
-.mainPicture {
-  height: 26.375rem; /* 422 px sur la maquette */
-}
-
-.thumbnails {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-xs);
-}
-
-.thumbnail {
-  height: 6.8125rem; /* 109 px sur la maquette */
-}
-
-/* L'image remplit le cadre : elle est centrée et recadrée. */
-.image {
-  object-fit: cover;
-}
-
 .details {
   padding: var(--space-md);
   border: 1px solid var(--gris-light);
@@ -124,26 +92,6 @@
   background-color: var(--gris-light);
   font-size: var(--text-xs);
   text-align: center;
-}
-
-/* À partir de la tablette : grande photo à gauche, petites à droite. */
-@media (min-width: 48rem) {
-  .gallery {
-    grid-auto-columns: 1fr;
-    grid-auto-flow: column;
-    height: 22.375rem; /* 358 px sur la maquette */
-  }
-
-  .mainPicture,
-  .thumbnail {
-    height: auto;
-  }
-
-  .thumbnails {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 1fr;
-    gap: 0.625rem;
-  }
 }
 
 /* Ordinateur : l'hôte passe à droite, à côté des photos et des détails. */

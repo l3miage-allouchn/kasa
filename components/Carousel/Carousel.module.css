@@ -1,0 +1,109 @@
+/* Mobile d'abord : la grande photo, puis les petites en dessous. */
+.carousel {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.main,
+.thumbnail {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--gris-light);
+}
+
+/* Hauteur fixe : la page ne bouge pas quand la photo change. */
+.main {
+  height: 26.375rem; /* 422 px sur la maquette */
+}
+
+/* L'image remplit le cadre : elle est centrée et recadrée. */
+.image,
+.mainImage {
+  object-fit: cover;
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-xs);
+}
+
+.thumbnail {
+  height: 6.8125rem; /* 109 px sur la maquette */
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Flèches posées sur la photo, au milieu de la hauteur. */
+.arrow {
+  position: absolute;
+  top: calc(50% - 1.375rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--main-red);
+  background-color: var(--blanc);
+  cursor: pointer;
+}
+
+.arrow:hover {
+  background-color: var(--gris-light);
+}
+
+.previous {
+  left: var(--space-xs);
+}
+
+.next {
+  right: var(--space-xs);
+}
+
+/* L'icône pointe vers le bas : on la tourne vers la gauche ou la droite. */
+.previous svg {
+  transform: rotate(90deg);
+}
+
+.next svg {
+  transform: rotate(-90deg);
+}
+
+/* Fondu, seulement si la personne n'a pas demandé moins d'animations. */
+@media (prefers-reduced-motion: no-preference) {
+  .mainImage {
+    animation: fade 0.4s ease;
+  }
+}
+
+/* On part de 0.3 et pas de 0 : une image invisible au départ ralentit la page
+   d'après les mesures de Chrome (LCP). */
+@keyframes fade {
+  from {
+    opacity: 0.3;
+  }
+}
+
+/* À partir de la tablette : grande photo à gauche, petites à droite. */
+@media (min-width: 48rem) {
+  .carousel {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    height: 22.375rem; /* 358 px sur la maquette */
+  }
+
+  .main,
+  .thumbnail {
+    height: auto;
+  }
+
+  .thumbnails {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 0.625rem;
+  }
+}

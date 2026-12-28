@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Carousel from "@/components/Carousel/Carousel";
 import Collapse from "@/components/Collapse/Collapse";
 import HostCard from "@/components/HostCard/HostCard";
 import { ArrowLeftIcon, LocationIcon } from "@/components/Icons/Icons";
@@ -19,8 +19,6 @@ export default async function PropertyPage({
     notFound();
   }
 
-  const [mainPicture, ...otherPictures] = property.pictures;
-
   return (
     <div className={styles.page}>
       <Link href="/" className={styles.back}>
@@ -29,35 +27,7 @@ export default async function PropertyPage({
       </Link>
 
       <div className={styles.layout}>
-        <div className={styles.gallery}>
-          {mainPicture && (
-            <div className={styles.mainPicture}>
-              <Image
-                src={mainPicture}
-                alt={`${property.title}, photo principale`}
-                fill
-                sizes="(min-width: 64rem) 616px, 100vw"
-                loading="eager"
-                className={styles.image}
-              />
-            </div>
-          )}
-          {otherPictures.length > 0 && (
-            <div className={styles.thumbnails}>
-              {otherPictures.slice(0, 4).map((picture, index) => (
-                <div key={picture} className={styles.thumbnail}>
-                  <Image
-                    src={picture}
-                    alt={`${property.title}, photo ${index + 2}`}
-                    fill
-                    sizes="(min-width: 48rem) 25vw, 50vw"
-                    className={styles.image}
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <Carousel pictures={property.pictures} title={property.title} />
 
         <article className={styles.details}>
           <h1 className={styles.title}>{property.title}</h1>
