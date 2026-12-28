@@ -1,0 +1,17 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem; /* 36 px sur la maquette */
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius);
+  color: var(--blanc);
+  background-color: var(--main-red);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.button:hover {
+  background-color: var(--dark-orange);
+}

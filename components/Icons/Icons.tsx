@@ -64,3 +64,34 @@ export function CloseIcon() {
     </Icon>
   );
 }
+
+/** Flèche vers la gauche : retour. */
+export function ArrowLeftIcon() {
+  return (
+    <Icon>
+      <path d="M10 6H2.5M5 3.5 2.5 6 5 8.5" />
+    </Icon>
+  );
+}
+
+/** Repère de carte : lieu du logement. */
+export function LocationIcon() {
+  return (
+    <Icon>
+      <path d="M6 1a4 4 0 0 1 4 4c0 3-4 6-4 6S2 8 2 5a4 4 0 0 1 4-4Z" />
+      <circle cx="6" cy="5" r="1.5" />
+    </Icon>
+  );
+}
+
+/** Étoile pleine : note de l'hôte. */
+export function StarIcon() {
+  return (
+    <Icon>
+      <path
+        fill="currentColor"
+        d="m6 1.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.5-3 1.5.6-3.3L1.2 4.7l3.3-.5Z"
+      />
+    </Icon>
+  );
+}

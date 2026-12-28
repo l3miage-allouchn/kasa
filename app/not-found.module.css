@@ -1,0 +1,25 @@
+.notFound {
+  max-width: 21.375rem; /* 342 px sur la maquette */
+  margin: 0 auto;
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 6.5rem;
+  font-weight: 800;
+  line-height: 1.375;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.buttons {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 12.5rem; /* 200 px sur la maquette */
+  margin: var(--space-lg) auto 0;
+}

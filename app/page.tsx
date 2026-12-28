@@ -44,9 +44,11 @@ export default function HomePage() {
       />
 
       {/* Le reste de la page s'affiche sans attendre la réponse de l'API. */}
-      <Suspense fallback={<PropertyListSkeleton />}>
-        <PropertyList />
-      </Suspense>
+      <div id="logements">
+        <Suspense fallback={<PropertyListSkeleton />}>
+          <PropertyList />
+        </Suspense>
+      </div>
 
       <section className={styles.how} aria-labelledby="comment-ca-marche">
         <h2 id="comment-ca-marche" className={styles.howTitle}>

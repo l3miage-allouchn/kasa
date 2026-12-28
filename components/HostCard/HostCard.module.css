@@ -1,0 +1,47 @@
+.card {
+  padding: var(--space-md);
+  border: 1px solid var(--gris-light);
+  border-radius: var(--radius);
+  background-color: var(--blanc);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.host {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin: var(--space-md) 0;
+}
+
+.picture {
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.name,
+.rating {
+  margin: 0;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: var(--space-xs);
+  border-radius: var(--radius);
+  background-color: var(--gris-light);
+}
+
+.rating svg {
+  color: var(--main-red);
+}
+
+.buttons {
+  display: grid;
+  gap: var(--space-xs);
+}
