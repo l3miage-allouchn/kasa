@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
+import { FavoritesProvider } from "@/context/FavoritesContext";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Header />
         <main id="contenu" tabIndex={-1}>
-          {children}
+          <FavoritesProvider>{children}</FavoritesProvider>
         </main>
         <Footer />
       </body>
