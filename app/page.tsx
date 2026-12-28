@@ -1,6 +1,7 @@
 import Image from "next/image";
-import PropertyCard from "@/components/PropertyCard/PropertyCard";
-import { getProperties } from "@/lib/api";
+import { Suspense } from "react";
+import PropertyList from "@/components/PropertyList/PropertyList";
+import PropertyListSkeleton from "@/components/PropertyList/PropertyListSkeleton";
 import styles from "./page.module.css";
 
 const steps = [
@@ -19,9 +20,7 @@ const steps = [
 ];
 
 /** Page d'accueil : présentation, liste des logements et fonctionnement de Kasa. */
-export default async function HomePage() {
-  const properties = await getProperties();
-
+export default function HomePage() {
   return (
     <>
       <div className={styles.intro}>
@@ -44,13 +43,10 @@ export default async function HomePage() {
         className={styles.hero}
       />
 
-      <ul className={styles.grid}>
-        {properties.map((property) => (
-          <li key={property.id}>
-            <PropertyCard property={property} />
-          </li>
-        ))}
-      </ul>
+      {/* Le reste de la page s'affiche sans attendre la réponse de l'API. */}
+      <Suspense fallback={<PropertyListSkeleton />}>
+        <PropertyList />
+      </Suspense>
 
       <section className={styles.how} aria-labelledby="comment-ca-marche">
         <h2 id="comment-ca-marche" className={styles.howTitle}>

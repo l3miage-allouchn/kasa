@@ -20,15 +20,6 @@
   object-fit: cover;
 }
 
-/* Mobile d'abord : une colonne, puis deux, puis trois. */
-.grid {
-  display: grid;
-  gap: var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .how {
   margin-top: var(--space-lg);
   padding: var(--space-lg) var(--space-xs);
@@ -81,21 +72,10 @@
   line-height: 1.4;
 }
 
-/* Tablette */
+/* À partir de la tablette */
 @media (min-width: 48rem) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .steps {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-sm);
-  }
-}
-
-/* Ordinateur */
-@media (min-width: 64rem) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }

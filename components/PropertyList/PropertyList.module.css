@@ -1,0 +1,46 @@
+/* Mobile d'abord : une colonne, puis deux, puis trois. */
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Même hauteur qu'une vraie carte, pour que la page ne saute pas. */
+.skeleton {
+  height: 34.5rem; /* 552 px sur la maquette */
+  border-radius: var(--radius);
+  background-color: var(--gris-placeholder);
+}
+
+/* Animation seulement si la personne n'a pas demandé à les réduire. */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: pulse 1.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Tablette */
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinateur */
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
