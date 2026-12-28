@@ -1,0 +1,73 @@
+.intro {
+  max-width: 46.375rem; /* 742 px sur la maquette */
+  margin: 0 auto;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.intro p {
+  margin: 0 0 1.25rem;
+}
+
+.title {
+  margin: 0 0 var(--space-xs);
+}
+
+.picture,
+.missionPicture {
+  display: block;
+  width: 100%;
+  height: 28.625rem; /* 458 px sur la maquette */
+  border-radius: 1.25rem;
+  object-fit: cover;
+}
+
+.picture {
+  margin: var(--space-lg) 0;
+}
+
+/* Mobile : la liste, puis la photo, puis la conclusion. */
+.mission {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.missionTitle {
+  margin: 0 0 var(--space-sm);
+  color: var(--main-red);
+  font-size: var(--text-card);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding-left: 1.3125rem;
+  font-size: var(--text-sm);
+}
+
+.conclusion {
+  margin: 0;
+  color: var(--main-red);
+  font-size: var(--text-card);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Ordinateur : les textes à gauche, la photo à droite sur deux lignes. */
+@media (min-width: 64rem) {
+  .mission {
+    grid-template-columns: 1fr 30.875rem; /* photo : 494 px sur la maquette */
+  }
+
+  .goals {
+    align-self: end;
+  }
+
+  .missionPicture {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
