@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import FavoriteList from "@/components/FavoriteList/FavoriteList";
 import { getProperties } from "@/lib/api";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Vos favoris",
+  description:
+    "Retrouvez tous les logements Kasa que vous avez ajoutés à vos favoris.",
+};
 
 /** Page « Vos favoris » : les logements ajoutés avec le bouton ♥. */
 export default async function FavoritesPage() {

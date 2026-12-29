@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "À propos",
+  description:
+    "Découvrez Kasa et sa mission : des logements de qualité et des échanges chaleureux entre hôtes et voyageurs.",
+};
 
 /** Page « À propos » : présentation de Kasa et de sa mission. */
 export default function AboutPage() {

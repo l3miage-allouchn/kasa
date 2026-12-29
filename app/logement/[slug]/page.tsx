@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackLink from "@/components/BackLink/BackLink";
 import Carousel from "@/components/Carousel/Carousel";
@@ -6,6 +7,21 @@ import HostCard from "@/components/HostCard/HostCard";
 import { LocationIcon } from "@/components/Icons/Icons";
 import { getPropertyBySlug } from "@/lib/api";
 import styles from "./page.module.css";
+
+/** Titre et description de la page, à partir du logement affiché. */
+export async function generateMetadata({
+  params,
+}: PageProps<"/logement/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const property = await getPropertyBySlug(slug);
+
+  // Logement inconnu : on garde le titre par défaut du site.
+  if (!property) {
+    return {};
+  }
+
+  return { title: property.title, description: property.description };
+}
 
 /** Page d'un logement. Le slug vient de l'adresse : /logement/appartement-cosy */
 export default async function PropertyPage({

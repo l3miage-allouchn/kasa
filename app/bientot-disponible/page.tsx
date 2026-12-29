@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import BackLink from "@/components/BackLink/BackLink";
+
+export const metadata: Metadata = {
+  title: "Bientôt disponible",
+  description:
+    "Cette page du site Kasa sera bientôt disponible.",
+};
 
 /** Page affichée pour les fonctions prévues dans le sprint 2. */
 export default function ComingSoonPage() {

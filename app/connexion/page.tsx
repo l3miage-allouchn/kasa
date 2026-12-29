@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm/LoginForm";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Connexion",
+  description:
+    "Connectez-vous à Kasa pour retrouver vos réservations et vos annonces.",
+};
 
 /** Page de connexion. */
 export default function LoginPage() {

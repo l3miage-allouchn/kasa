@@ -8,8 +8,12 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Kasa",
-  description: "Location de logements entre particuliers, partout en France.",
+  title: {
+    default: "Kasa | Location de logements entre particuliers",
+    template: "%s | Kasa", // %s est remplacé par le titre de chaque page
+  },
+  description:
+    "Louez un appartement ou une maison entre particuliers, partout en France, avec Kasa.",
 };
 
 /** Structure commune à toutes les pages : header, contenu, footer. */
