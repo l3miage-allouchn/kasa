@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import BackLink from "@/components/BackLink/BackLink";
 import Carousel from "@/components/Carousel/Carousel";
 import Collapse from "@/components/Collapse/Collapse";
 import HostCard from "@/components/HostCard/HostCard";
-import { ArrowLeftIcon, LocationIcon } from "@/components/Icons/Icons";
+import { LocationIcon } from "@/components/Icons/Icons";
 import { getPropertyBySlug } from "@/lib/api";
 import styles from "./page.module.css";
 
@@ -21,10 +21,7 @@ export default async function PropertyPage({
 
   return (
     <div className={styles.page}>
-      <Link href="/" className={styles.back}>
-        <ArrowLeftIcon />
-        Retour aux annonces
-      </Link>
+      <BackLink>Retour aux annonces</BackLink>
 
       <div className={styles.layout}>
         <Carousel pictures={property.pictures} title={property.title} />

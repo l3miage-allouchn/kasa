@@ -1,0 +1,6 @@
+/* Titre noir, comme sur la maquette de la messagerie. */
+.title {
+  margin: 0 0 var(--space-sm);
+  color: var(--noir);
+  font-weight: 500;
+}
