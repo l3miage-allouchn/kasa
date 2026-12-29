@@ -35,8 +35,28 @@ export default async function PropertyPage({
     notFound();
   }
 
+  // Fiche invisible pour Google : elle décrit le logement avec le vocabulaire
+  // de schema.org. La note n'y est pas, car les logements ont 0 avis.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Accommodation",
+    name: property.title,
+    description: property.description,
+    address: property.location,
+    image: property.pictures,
+  };
+
   return (
     <div className={styles.page}>
+      {/* On remplace "<" pour qu'un texte de l'API ne puisse pas fermer la
+          balise et ajouter du code dans la page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <BackLink>Retour aux annonces</BackLink>
 
       <div className={styles.layout}>
