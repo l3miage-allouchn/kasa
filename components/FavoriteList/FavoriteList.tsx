@@ -19,6 +19,7 @@ export default function FavoriteList({ properties }: FavoriteListProps) {
     return null;
   }
 
+  // On garde seulement les logements dont l'identifiant est dans les favoris.
   const favoriteProperties = properties.filter((property) =>
     favorites.includes(property.id),
   );

@@ -18,6 +18,7 @@ export default function FavoriteButton({ id, title }: FavoriteButtonProps) {
       type="button"
       className={styles.button}
       aria-label={`${title} dans mes favoris`}
+      // true si le logement est en favori. Le CSS s'en sert pour le rouge.
       aria-pressed={favorites.includes(id)}
       onClick={() => toggleFavorite(id)}
     >

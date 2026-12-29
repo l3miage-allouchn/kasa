@@ -11,6 +11,8 @@ export const metadata: Metadata = {
 
 /** Page « Vos favoris » : les logements ajoutés avec le bouton ♥. */
 export default async function FavoritesPage() {
+  // Le serveur ne connaît pas les favoris, ils sont dans le navigateur. Il envoie
+  // donc tous les logements, et FavoriteList garde les bons.
   const properties = await getProperties();
 
   return (

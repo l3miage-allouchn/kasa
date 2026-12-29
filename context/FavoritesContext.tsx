@@ -41,12 +41,14 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 
   /** Ajoute le logement aux favoris, ou le retire s'il y est déjà. */
   function toggleFavorite(id: string) {
+    // Déjà en favori : on garde tous les autres. Sinon, on l'ajoute à la fin.
     const newFavorites = favorites.includes(id)
       ? favorites.filter((favorite) => favorite !== id)
       : [...favorites, id];
 
     setFavorites(newFavorites);
 
+    // On enregistre la liste, pour la retrouver à la prochaine visite.
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(newFavorites));
     } catch {

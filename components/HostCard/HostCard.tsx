@@ -30,6 +30,7 @@ export default function HostCard({ host, rating }: HostCardProps) {
         <p className={styles.name}>{host.name}</p>
         <p className={styles.rating}>
           <StarIcon />
+          {/* Invisible à l'écran, mais lu par les lecteurs d'écran. */}
           <span className="visually-hidden">Note sur 5 :</span>
           {rating}
         </p>

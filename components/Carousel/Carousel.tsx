@@ -16,16 +16,17 @@ export default function Carousel({ pictures, title }: CarouselProps) {
   const [index, setIndex] = useState(0);
   const lastIndex = pictures.length - 1;
 
-  // Après la dernière photo, on revient à la première.
+  /** Photo suivante. Après la dernière, on revient à la première. */
   function showNext() {
     setIndex(index === lastIndex ? 0 : index + 1);
   }
 
-  // Avant la première photo, on va à la dernière.
+  /** Photo précédente. Avant la première, on va à la dernière. */
   function showPrevious() {
     setIndex(index === 0 ? lastIndex : index - 1);
   }
 
+  // Aucune photo : on n'affiche pas le carrousel.
   if (pictures.length === 0) {
     return null;
   }
@@ -70,6 +71,8 @@ export default function Carousel({ pictures, title }: CarouselProps) {
       {/* Les petites photos de la maquette : les photos 2 à 5. */}
       {pictures.length > 1 && (
         <div className={styles.thumbnails}>
+          {/* position repart de 0, alors que la liste commence à la photo 1 :
+              on ajoute donc 1 pour ouvrir la bonne photo. */}
           {pictures.slice(1, 5).map((picture, position) => (
             <button
               key={picture}

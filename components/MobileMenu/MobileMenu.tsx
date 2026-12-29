@@ -20,12 +20,15 @@ const links = [
  * La balise <dialog> gère elle-même la touche Échap et le focus clavier.
  */
 export default function MobileMenu() {
+  // Donne accès à la balise <dialog>, pour l'ouvrir et la fermer.
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  /** Ouvre le menu par-dessus la page. */
   function openMenu() {
     dialogRef.current?.showModal();
   }
 
+  /** Ferme le menu, avec la croix ou après un clic sur un lien. */
   function closeMenu() {
     dialogRef.current?.close();
   }
