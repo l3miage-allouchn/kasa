@@ -44,6 +44,11 @@ export default function Header() {
 
         <ul className={styles.icons}>
           <li>
+            <Link href="/bientot-disponible" className={styles.addLink}>
+              +Ajouter un logement
+            </Link>
+          </li>
+          <li>
             <Link href="/favoris" className={styles.icon} aria-label="Favoris">
               <HeartIcon />
             </Link>

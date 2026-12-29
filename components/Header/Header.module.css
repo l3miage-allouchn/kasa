@@ -36,6 +36,13 @@
   text-decoration: underline;
 }
 
+.addLink {
+  composes: link;
+  margin-right: var(--space-sm);
+  color: var(--main-red);
+  white-space: nowrap;
+}
+
 .logo img {
   display: block;
 }
@@ -44,12 +51,12 @@
   display: none;
 }
 
-/* Zone de clic de 44 px, plus grande que le dessin. */
+/* Zone de clic plus grande que le dessin. */
 .icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
+  width: 2.25rem;
   height: 2.75rem;
   color: var(--main-red);
 }
@@ -69,6 +76,7 @@
     grid-template-columns: 1fr auto 1fr;
     gap: var(--space-lg);
     min-height: 3.5rem; /* 56 px sur la maquette */
+    padding: 0;
   }
 
   .logo .logoMobile {

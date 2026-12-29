@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import ButtonLink from "@/components/ButtonLink/ButtonLink";
 import { CloseIcon, MenuIcon } from "@/components/Icons/Icons";
 import styles from "./MobileMenu.module.css";
 
@@ -63,6 +64,12 @@ export default function MobileMenu() {
             </li>
           ))}
         </ul>
+
+        <div className={styles.add}>
+          <ButtonLink href="/bientot-disponible" onClick={closeMenu}>
+            Ajouter un logement
+          </ButtonLink>
+        </div>
       </dialog>
     </div>
   );
