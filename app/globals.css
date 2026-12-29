@@ -49,6 +49,8 @@ body {
   background-color: var(--light-orange);
   font-size: var(--text-md);
   line-height: 1.5;
+  /* Sur Mac, évite que les textes paraissent plus gras que sur la maquette. */
+  -webkit-font-smoothing: antialiased;
 }
 
 main {

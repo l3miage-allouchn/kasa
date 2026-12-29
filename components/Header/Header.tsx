@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeartIcon, MessageIcon, UserIcon } from "@/components/Icons/Icons";
 import MobileMenu from "@/components/MobileMenu/MobileMenu";
+import NavLink from "@/components/NavLink/NavLink";
 import styles from "./Header.module.css";
 
 /** Haut de page : navigation principale et logo. */
@@ -11,14 +12,10 @@ export default function Header() {
       <nav className={styles.nav} aria-label="Navigation principale">
         <ul className={styles.links}>
           <li>
-            <Link href="/" className={styles.link}>
-              Accueil
-            </Link>
+            <NavLink href="/">Accueil</NavLink>
           </li>
           <li>
-            <Link href="/a-propos" className={styles.link}>
-              À propos
-            </Link>
+            <NavLink href="/a-propos">À propos</NavLink>
           </li>
         </ul>
 

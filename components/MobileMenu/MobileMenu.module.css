@@ -61,17 +61,6 @@
   border-top: 1px solid var(--gris-light);
 }
 
-.link {
-  display: block;
-  padding: var(--space-md) 0;
-  font-size: var(--text-menu);
-  text-decoration: none;
-}
-
-.link:hover {
-  color: var(--main-red);
-}
-
 .add {
   width: 12.5rem; /* 200 px, comme les autres boutons de la maquette */
   margin-top: var(--space-sm);

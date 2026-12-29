@@ -1,0 +1,21 @@
+.link {
+  display: block;
+  padding: var(--space-xs) 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link[aria-current="page"] {
+  color: var(--main-red);
+  font-weight: 700;
+}
+
+/* Dans le menu mobile, les liens sont plus grands. */
+dialog .link {
+  padding: var(--space-md) 0;
+  font-size: var(--text-menu);
+}

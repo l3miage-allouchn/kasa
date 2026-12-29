@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import ButtonLink from "@/components/ButtonLink/ButtonLink";
 import { CloseIcon, MenuIcon } from "@/components/Icons/Icons";
+import NavLink from "@/components/NavLink/NavLink";
 import styles from "./MobileMenu.module.css";
 
 const links = [
@@ -61,9 +61,9 @@ export default function MobileMenu() {
         <ul className={styles.links}>
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className={styles.link} onClick={closeMenu}>
+              <NavLink href={link.href} onClick={closeMenu}>
                 {link.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>

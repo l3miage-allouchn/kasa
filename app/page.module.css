@@ -3,6 +3,7 @@
 }
 
 .title {
+  text-wrap: balance; /* sur mobile, deux lignes de longueur proche */
   margin: 0 0 var(--space-xs);
 }
 

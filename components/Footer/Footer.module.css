@@ -10,5 +10,5 @@
 .copyright {
   margin: 0;
   color: var(--gris-dark);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }

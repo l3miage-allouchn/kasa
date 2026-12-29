@@ -25,22 +25,18 @@
   gap: var(--space-sm);
 }
 
-.link {
-  display: inline-block;
+.addLink {
+  display: block;
+  margin-right: var(--space-sm);
   padding: var(--space-xs) 0;
+  color: var(--main-red);
   font-size: var(--text-sm);
   text-decoration: none;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-.addLink {
-  composes: link;
-  margin-right: var(--space-sm);
-  color: var(--main-red);
   white-space: nowrap;
+}
+
+.addLink:hover {
+  text-decoration: underline;
 }
 
 .logo img {

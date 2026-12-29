@@ -1,6 +1,7 @@
 .page {
   max-width: 60.6875rem; /* 971 px sur la maquette */
-  margin: 0 auto;
+  /* Remonte la page, plus proche du header que les autres sur mobile. */
+  margin: -1.875rem auto 0;
 }
 
 /* Mobile d'abord : photos, détails, puis hôte, les uns sous les autres. */
@@ -75,9 +76,21 @@
   text-align: center;
 }
 
+/* Tablette : même espace sous le header que les autres pages. */
+@media (min-width: 48rem) {
+  .page {
+    margin-top: 0;
+  }
+}
+
 /* Ordinateur : l'hôte passe à droite, à côté des photos et des détails. */
 @media (min-width: 64rem) {
+  .page {
+    margin-top: 3.875rem;
+  }
+
   .layout {
+    margin-top: 1.5rem;
     grid-template-columns: 1fr 21.5625rem; /* 345 px pour l'hôte */
   }
 
